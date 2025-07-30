@@ -1,32 +1,43 @@
-import React, { useState } from 'react'
-import Comment from './Comment'
+import React, { useState } from "react";
+import Comment from "./Comment";
 
 const CommentSection = () => {
-  const [allcomment,setallcomment]=useState([])
-  const [comment,setcomment]=useState("")
-  return (
-    <div className='container'>
-        <div className="top">
-            <h2>Comment Section</h2>
-        </div>
-        <main >
-          {
-            allcomment.map((e)=>{
-              return <Comment comment={e.comment} replys={e.replys}/>
-            })
-          }
-        </main>
-        <div className='inputcont'>
-        <input type="text" value={comment} placeholder='Comment here...' onChange={(e)=>setcomment(e.target.value)} />
-        <button className='Add' onClick={(e)=>{
-          if(comment!==""){
-          setallcomment([...allcomment,{"comment":comment,"replys":[]}])
-          }
-          setcomment("")
-          }}>Add</button>
-        </div>
-    </div>
-  )
-}
+  const [allComments, setAllComments] = useState([]);
+  const [comment, setComment] = useState("");
 
-export default CommentSection
+  const addComment = () => {
+    if (comment.trim() !== "") {
+      setAllComments([{ comment, replys: [] }, ...allComments]); // newest on top
+      setComment("");
+    }
+  };
+
+  return (
+    <div className="modern-comment-container">
+      <h2 className="modern-title">💬 Discussion</h2>
+
+      {/* Comments */}
+      <div className="modern-comments-list">
+        {allComments.length === 0 && (
+          <p className="empty-text">No comments yet. Be the first!</p>
+        )}
+        {allComments.map((e, i) => (
+          <Comment key={i} comment={e.comment} replys={e.replys} />
+        ))}
+      </div>
+
+      {/* Input at Bottom */}
+      <div className="modern-input-box">
+        <input
+          type="text"
+          value={comment}
+          placeholder="Share your thoughts..."
+          onChange={(e) => setComment(e.target.value)}
+        />
+        <button onClick={addComment}>Post</button>
+      </div>
+    </div>
+  );
+};
+
+export default CommentSection;

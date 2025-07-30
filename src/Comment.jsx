@@ -1,70 +1,56 @@
-import React, { useState } from 'react'
-import Replysec from './Replysec'
+import React, { useState } from "react";
+import Replysec from "./Replysec";
 
-const Comment = (props) => {
-  const[replyshow,setreplyshow]=useState(false)
-  const[onereply,setonereply]=useState("")
-const [replyinput,setreplyinput]=useState(false)
+const Comment = ({ comment, replys }) => {
+  const [replyBox, setReplyBox] = useState(false);
+  const [showReplies, setShowReplies] = useState(false);
+  const [reply, setReply] = useState("");
 
-  function replyhandeler(){
-    if(replyshow===true){
-      return setreplyshow(false);
+  const addReply = () => {
+    if (reply.trim() !== "") {
+      replys.push(reply);
+      setReply("");
+      setReplyBox(false);
     }
-    return setreplyshow(true);
-  }
+  };
 
-  function rsp(){
-    if(replyinput===true){
-      return setreplyinput(false)
-    }
-      return setreplyinput(true)
-  }
   return (
-    <div className='comment'>
-        <div className='Commetername'>Shivam</div>
-        <div className='Commentcontent'>{props.comment}</div>
-      
-          
-        
-        <div className='rp'>
-        {
-            !replyinput?
-            <button className='reply' onClick={(e)=>{rsp()}}>Reply</button>
-            :
-            <div className='reply-input'>
-              
-            <input type="text" value={onereply} placeholder='Reply here...' onChange={(e)=>setonereply(e.target.value)} />
-            <button className='Add' onClick={
-              (e)=>{
-                if(onereply!==""){
-              props.replys.push(onereply)
-                }
-              setonereply("")
-              rsp()
-              
-            }
-            } >Add</button>
-            
-            </div>
-          }
-        {
-          props.replys.length>0?
-        (
-          !replyshow?
-          <button className='reply' onClick={(e)=>replyhandeler()}>Show reply</button>
-          :
-          <button className='reply' onClick={(e)=>replyhandeler()}>Hide reply</button>
-        ):
-        ""
-      }
-        </div>
-        {
-        replyshow?<div className='repl'>
-        {props.replys.map((e)=>{return <Replysec reply={e}/>})}
-        </div>:""
-      }
-    </div>
-  )
-}
+    <div className="modern-comment">
+      <div className="avatar">S</div>
+      <div className="content">
+        <p className="text">{comment}</p>
 
-export default Comment
+        <div className="actions">
+          <span onClick={() => setReplyBox(!replyBox)}>Reply</span>
+          {replys.length > 0 && (
+            <span onClick={() => setShowReplies(!showReplies)}>
+              {showReplies ? "Hide Replies" : `Show Replies (${replys.length})`}
+            </span>
+          )}
+        </div>
+
+        {replyBox && (
+          <div className="reply-box">
+            <input
+              type="text"
+              value={reply}
+              placeholder="Write a reply..."
+              onChange={(e) => setReply(e.target.value)}
+            />
+            <button onClick={addReply}>Send</button>
+          </div>
+        )}
+
+        {showReplies && (
+          <div className="reply-list">
+            {replys.map((r, i) => (
+              <Replysec key={i} reply={r} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Comment;
